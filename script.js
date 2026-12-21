@@ -65,13 +65,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const SUMMER_HOURS = { 1: [[540, 720]], 2: [[540, 720]] };
 
   // Betriebsurlaub (jeweils inkl. Start- und Endtag)
-  const VACATIONS = [
-    { start: '2026-12-31', end: '2027-01-10', label: 'bis 26. Juli' },
-    { start: '2026-08-19', end: '2026-08-29', label: 'bis 29. August' }
-  ];
+ const VACATIONS = [
+  { start: '2026-12-31', end: '2027-01-10', label: 'bis 10. Jänner' }
+];
 
   // Einzelne zusätzliche Schließtage
-  const CLOSED_DATES = ['2026-12-30'];
+const CLOSED_DATES = ['2026-12-25', '2026-12-26', '2026-12-30'];
 
   function ymd(d) {
     return d.getFullYear() + '-' +
@@ -134,10 +133,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (SUMMER_HOURS[d]) tr.cells[1].innerHTML = '09:00–12:00 <span title="Sommeröffnungszeiten">☀️</span>';
       });
     }
-
-    // Sommer-Banner nur anzeigen, solange die Infos aktuell sind
+    
+   // Winter-Banner nur anzeigen, solange die Infos aktuell sind
     const banner = document.getElementById('info-banner');
-    if (banner) banner.hidden = today > SUMMER.end;
+    if (banner) banner.hidden = today > '2027-01-10';
   }
   updateOpenStatus();
   setInterval(updateOpenStatus, 60 * 1000);
