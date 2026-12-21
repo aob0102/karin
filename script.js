@@ -66,12 +66,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Betriebsurlaub (jeweils inkl. Start- und Endtag)
   const VACATIONS = [
-    { start: '2026-07-20', end: '2026-07-26', label: 'bis 26. Juli' },
+    { start: '2026-12-31', end: '2027-01-10', label: 'bis 26. Juli' },
     { start: '2026-08-19', end: '2026-08-29', label: 'bis 29. August' }
   ];
 
   // Einzelne zusätzliche Schließtage
-  const CLOSED_DATES = ['2026-09-19'];
+  const CLOSED_DATES = ['2026-12-30'];
 
   function ymd(d) {
     return d.getFullYear() + '-' +
